@@ -189,6 +189,16 @@ pipe_nested <- function(lhs, rhs) {
 #' \%>\% bar}. It must be the first pipe-operator in a chain, but otherwise it
 #' works like \code{\link{\%>\%}}.
 #' 
+#' @section Incompatibility with base pipe
+#' R 4.1.0 introduced a base pipe `|>` that is not compatible with this assignment 
+#' pipe. To use the earlier example, \code{some_object \%<>\% foo |> bar} will 
+#' silently be equivalent to \code{some_object <- some_object \%>\% foo} without 
+#' carrying the pipeline forward to `bar`. 
+#' 
+#' Due to this, the assignment pipe, while maintained for compatibility, 
+#' is not recommended for new code that generally uses the base pipe over
+#' the magrittr pipe. 
+#' 
 #' @seealso \code{\link{\%>\%}}, \code{\link{\%T>\%}}, \code{\link{\%$\%}}
 #' 
 #' @examples
