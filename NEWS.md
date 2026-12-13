@@ -1,5 +1,7 @@
 # magrittr (development version)
 
+* `%<>%` now throws an error when it starts a functional sequence, e.g. `. %<>% head`. Previously the assignment was silently ignored (@M-Colley, #200).
+
 # magrittr 2.0.5
 
 * Fixes for CRAN checks.
