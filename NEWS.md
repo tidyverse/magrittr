@@ -1,5 +1,7 @@
 # magrittr (development version)
 
+* The right-hand side of the pipes can now be a namespaced function without parentheses, e.g. `x %>% pkg::fn` and `x %>% pkg:::fn` (@M-Colley, #236).
+
 # magrittr 2.0.5
 
 * Fixes for CRAN checks.
