@@ -85,6 +85,10 @@ SEXP magrittr_pipe(SEXP call, SEXP op, SEXP args, SEXP rho) {
 
   // Create a magrittr lambda when first expression is a `.`
   if (CAR(exprs) == syms_dot) {
+    if (assign != R_NilValue) {
+      Rf_errorcall(R_NilValue, "Can't use `%%<>%%` in a functional sequence.");
+    }
+
     SEXP lambda = new_lambda(CDR(exprs), env);
     UNPROTECT(6);
     return lambda;

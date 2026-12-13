@@ -28,3 +28,16 @@ test_that("can't assign to non-assignment expression", {
     msg
   )
 })
+
+test_that("`%<>%` can't start a functional sequence (#200)", {
+  local_edition(3)
+
+  expect_snapshot(error = TRUE, {
+    . %<>% head
+    . %>% head %<>% tail
+  })
+
+  # Functional sequences with other pipes are unaffected
+  f <- . %>% head(2)
+  expect_identical(f(1:5), 1:2)
+})
