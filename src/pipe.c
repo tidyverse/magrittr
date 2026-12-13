@@ -36,6 +36,8 @@ static SEXP syms_lazy = NULL;
 
 static SEXP syms_assign = NULL;
 static SEXP syms_bang = NULL;
+static SEXP syms_colon2 = NULL;
+static SEXP syms_colon3 = NULL;
 static SEXP syms_curly = NULL;
 static SEXP syms_dot = NULL;
 static SEXP syms_nested = NULL;
@@ -290,10 +292,16 @@ enum pipe_kind parse_pipe_call(SEXP x, SEXP pipe_sym) {
   return PIPE_KIND_none;
 }
 
+static inline
+bool is_namespaced_call(SEXP x) {
+  SEXP car = CAR(x);
+  return car == syms_colon2 || car == syms_colon3;
+}
+
 static
 SEXP as_pipe_call(SEXP x) {
-  // Transform `foo` into `foo()`
-  if (TYPEOF(x) != LANGSXP) {
+  // Transform `foo` into `foo()`, and `pkg::foo` into `pkg::foo()`
+  if (TYPEOF(x) != LANGSXP || is_namespaced_call(x)) {
     x = Rf_lcons(x, R_NilValue);
   }
   PROTECT(x);
@@ -427,6 +435,8 @@ SEXP magrittr_init(SEXP ns) {
 
   syms_assign = Rf_install("<-");
   syms_bang = Rf_install("!");
+  syms_colon2 = Rf_install("::");
+  syms_colon3 = Rf_install(":::");
   syms_curly = Rf_install("{");
   syms_dot = Rf_install(".");
   syms_nested = Rf_install("nested");

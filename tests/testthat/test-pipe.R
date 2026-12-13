@@ -143,3 +143,26 @@ test_that("eager pipe evaluates sequentially", {
     NULL %!>% f() %!>% g() %!>% h()
   })
 })
+
+test_that("namespaced functions can be used without parentheses (#236)", {
+  expect_identical(1:3 %>% base::sum, 6L)
+  expect_identical(1:3 %>% base::sum(), 6L)
+  expect_identical(1:3 %>% base::sum(4L), 10L)
+  expect_identical(1:3 %>% base:::sum, 6L)
+  expect_identical(1:3 %>% base::rev %>% utils::head(1), 3L)
+  expect_identical(1:3 %!>% base::sum, 6L)
+
+  f <- . %>% base::rev %>% base::sum
+  expect_identical(f(1:3), 6L)
+
+  expect_identical(1:3 %T>% base::sum, 1:3)
+  expect_identical(1:3 %T>% base:::sum, 1:3)
+
+  x <- 1:3
+  x %<>% base::rev
+  expect_identical(x, 3:1)
+
+  tee <- NULL
+  1:3 %T>% (function(x) tee <<- x) %>% base::sum
+  expect_identical(tee, 1:3)
+})
